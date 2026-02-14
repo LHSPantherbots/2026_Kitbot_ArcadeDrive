@@ -3,6 +3,7 @@ package frc.robot.subsystems;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.can.WPI_VictorSPX;
 
+import edu.wpi.first.math.MathUtil;
 // import edu.wpi.first.math.geometry.Pose2d;
 // import edu.wpi.first.math.geometry.Rotation2d;
 // import edu.wpi.first.math.kinematics.DifferentialDriveOdometry;
@@ -94,8 +95,14 @@ public class DriveSubsystem extends SubsystemBase {
      * - turn: rotation command (-1.0 to +1.0)
      */
     public void arcadeDrive(double forward, double turn) {
-        drive.arcadeDrive(forward, turn);
+        //drive.arcadeDrive(forward, turn);
+        double leftPower = forward + turn;
+        double rightPower = forward - turn;
+        leftPower = MathUtil.clamp(leftPower, -1.0, 1.0) * frc.robot.Constants.LEFT_DRIVETRAIN_MAX_POWER;
+        rightPower = MathUtil.clamp(rightPower, -1.0, 1.0) *frc.robot.Constants.RIGHT_DRIVETRAIN_MAX_POWER;
+        drive.tankDrive(leftPower, rightPower);
     }
+
 
     /** Stops the drivetrain immediately. */
     public void stop() {

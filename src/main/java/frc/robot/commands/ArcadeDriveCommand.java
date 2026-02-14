@@ -27,6 +27,7 @@ public class ArcadeDriveCommand extends Command {
 
     @Override
     public void execute() {
+       
         // Forward/back (stick Y inverted)
         double forward = -MathUtil.applyDeadband(
             controller.getLeftY(),
@@ -35,6 +36,7 @@ public class ArcadeDriveCommand extends Command {
 
         // Turn (trigger difference)
         double turn = MathUtil.applyDeadband(
+            // -controller.getLeftX() - controller.getLeftTriggerAxis(),
             controller.getRightTriggerAxis() - controller.getLeftTriggerAxis(),
             Constants.DRIVE_TRIGGER_DEADBAND
         );

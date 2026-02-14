@@ -34,7 +34,7 @@ public final class Constants {
 	// ============================
 	public static final int LAUNCHER_SPARKFLEX_CAN = 30;
 	public static final boolean LAUNCHER_INVERTED = false; // flip if spins wrong
-	public static final int LAUNCHER_CURRENT_LIMIT_AMPS = 60;
+	public static final int LAUNCHER_CURRENT_LIMIT_AMPS = 50;
 
 	// CAN ID for the hopper motor controller
 	public static final int HOPPER_CAN = 1;
@@ -73,6 +73,8 @@ public final class Constants {
 	// ============================
 	// Drive tuning (demo-stable)
 	// ============================
+	public static final double DRIVE_POWER_R = 0.9;
+	public static final double DRIVE_POWER_L = 0.7; 
 	public static final double DRIVE_STICK_DEADBAND = 0.08;
 	public static final double DRIVE_TRIGGER_DEADBAND = 0.05; // can reuse TRIGGER_DEADBAND if you prefer
 	public static final double DRIVE_FWD_SLEW_RATE = 2.5;      // units per second
@@ -120,6 +122,10 @@ public final class Constants {
 	// Fixed rotation power used when bumpers are held (range 0..1).
 	// Use bumpers for coarse rotation; left bumper rotates left, right bumper rotates right.
 	public static final double TURN_POWER = 0.50;
+
+	// Split drivetrain max power for left/right
+	public static final double LEFT_DRIVETRAIN_MAX_POWER = 0.85;
+	public static final double RIGHT_DRIVETRAIN_MAX_POWER = 0.9;
 
 	private Constants() { /* prevent instantiation */ }
 }

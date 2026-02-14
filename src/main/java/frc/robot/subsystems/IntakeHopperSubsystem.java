@@ -22,7 +22,8 @@ public class IntakeHopperSubsystem extends SubsystemBase {
         TRIGGER_OUTTAKE,   // hopper runs, intake off (safety)
         HOPPER_MANUAL,     // hopper fixed power
         PRESET_INTAKE,     // intake + hopper together
-        PRESET_OUTTAKE     // reverse intake + hopper
+        PRESET_OUTTAKE,     // reverse intake + hopper
+        TRIGGER_LAUNCHERFEED // ground to launch - uses both of the flier motors launch
     }
 
     private final WPI_VictorSPX groundIntake;
@@ -92,15 +93,15 @@ public class IntakeHopperSubsystem extends SubsystemBase {
                 break;
 
             case TRIGGER_INTAKE:
-                applyOutputs(triggerPower, 0.0);
+                applyOutputs(triggerPower, triggerPower);
                 break;
 
             case TRIGGER_OUTTAKE:
-                applyOutputs(0.0, triggerPower);
+                applyOutputs(0.0, -triggerPower);
                 break;
 
             case HOPPER_MANUAL:
-                applyOutputs(0.0, hopperManualPower);
+                applyOutputs(hopperManualPower, hopperManualPower);
                 break;
 
             case PRESET_INTAKE:
@@ -115,6 +116,9 @@ public class IntakeHopperSubsystem extends SubsystemBase {
                     frc.robot.Constants.PRESET_OUTTAKE_INTAKE_POWER,
                     frc.robot.Constants.PRESET_OUTTAKE_HOPPER_POWER
                 );
+                break;
+            case TRIGGER_LAUNCHERFEED:
+                applyOutputs(triggerPower, -triggerPower);
                 break;
         }
     }

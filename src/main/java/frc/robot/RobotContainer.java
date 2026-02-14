@@ -5,11 +5,9 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.StartEndCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-
 import frc.robot.commands.ArcadeDriveCommand;
 import frc.robot.commands.FeedCoupledLauncherCommand;
 import frc.robot.commands.LauncherIntakeHoldCommand;
-
 import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.IntakeHopperSubsystem;
 import frc.robot.subsystems.LauncherSubsystem;
@@ -66,7 +64,7 @@ public class RobotContainer {
                             operatorController.getRightTriggerAxis(),
                             Constants.TRIGGER_DEADBAND
                         );
-                        intakeHopperSubsystem.requestMode(IntakeHopperSubsystem.Mode.TRIGGER_INTAKE);
+                        intakeHopperSubsystem.requestMode(IntakeHopperSubsystem.Mode.TRIGGER_LAUNCHERFEED);
                         intakeHopperSubsystem.setTriggerPower(t);
                     },
                     intakeHopperSubsystem
@@ -92,7 +90,7 @@ public class RobotContainer {
                             operatorController.getLeftTriggerAxis(),
                             Constants.TRIGGER_DEADBAND
                         );
-                        intakeHopperSubsystem.requestMode(IntakeHopperSubsystem.Mode.TRIGGER_OUTTAKE);
+                        intakeHopperSubsystem.requestMode(IntakeHopperSubsystem.Mode.TRIGGER_LAUNCHERFEED);
                         intakeHopperSubsystem.setTriggerPower(t);
                     },
                     intakeHopperSubsystem
@@ -124,12 +122,17 @@ public class RobotContainer {
         // Y (hold): eject (explicit launcher override)
         operatorController.y()
             .whileTrue(
-                new LauncherIntakeHoldCommand(
-                    launcherSubsystem,
-                    () -> Constants.EJECT_LAUNCHER_POWER
-                )
-            );
-
+                new RunCommand(
+                    () -> {
+                        double t = 0.75;
+                        intakeHopperSubsystem.requestMode(IntakeHopperSubsystem.Mode.TRIGGER_INTAKE);
+                        intakeHopperSubsystem.setTriggerPower(t);
+                    },
+                    intakeHopperSubsystem)
+            .alongWith(new RunCommand(() -> launcherSubsystem.stop()))
+            .finallyDo(interrupted -> intakeHopperSubsystem.stop())); //TODO: create a clean fix to this without a alongwith() statement
+            
+              
         // B (hold): smoke test (explicit launcher override)
         operatorController.b()
             .whileTrue(
